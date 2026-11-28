@@ -3,7 +3,10 @@ import moment from "moment/moment";
 import { FaFacebookF } from "react-icons/fa";
 import { FaTwitter } from "react-icons/fa";
 import { FaYoutube } from "react-icons/fa";
-
+import adver_image from "../assets/add.png";
+import logo from "../assets/logo.png";
+import bg_header from "../assets/header-bg.jpg";
+import Image from "next/image";
 const Header = () => {
   return (
     <header className="bg-[#333333] text-[#cccccc]">
@@ -30,6 +33,34 @@ const Header = () => {
           >
             <FaYoutube />
           </a>
+        </div>
+      </div>
+      <div
+        // topic1: bg-cover bg-center bg-no-repeat
+        className="w-full py-6 text-center bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${bg_header.src})` }}
+      >
+        <div className="px-5 lg:px-8 flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0">
+          <div className="md:w-4/12 w-full flex flex-col items-center md:items-start space-y-3">
+            <Image
+              className="w-[120px] h-full"
+              alt="logo"
+              src={logo}
+              priority
+            />
+
+            <h2 className="text-[#cccccc] text-md md:text-md font-semibold tracking-wide text-center md:text-left">
+              Media that rocks your world
+            </h2>
+          </div>
+          <div className="md:w-8/12 w-full hidden md:flex justify-end">
+            <Image
+              className="max-w-full h-auto"
+              alt="add"
+              src={adver_image}
+              priority
+            />
+          </div>
         </div>
       </div>
     </header>
