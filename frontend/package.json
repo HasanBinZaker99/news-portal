@@ -18,7 +18,9 @@
     "react-spinners-components": "^2.0.4"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/turbopack": "4.3.3",
+    "postcss": "^8.5.34",
     "tailwindcss": "4.3.3"
   }
 }
