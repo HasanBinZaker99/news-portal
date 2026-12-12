@@ -7,6 +7,7 @@ import adver_image from "../assets/add.png";
 import logo from "../assets/logo.png";
 import bg_header from "../assets/header-bg.jpg";
 import Image from "next/image";
+import Header_Category from "./Header_Category";
 const Header = () => {
   return (
     <header className="bg-[#333333] text-[#cccccc]">
@@ -63,6 +64,7 @@ const Header = () => {
           </div>
         </div>
       </div>
+      <Header_Category />
     </header>
   );
 };
