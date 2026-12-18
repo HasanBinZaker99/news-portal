@@ -1,3 +1,4 @@
+"use client";
 import React from "react";
 import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
@@ -26,8 +27,9 @@ const LatestNews = () => {
   return (
     <div className="w-full flex flex-col-reverse gap-3 pr-0 lg:pr-2">
       <Carousel
-        autoPlay={true}
-        arrows={true}
+        autoPlay={false}
+        arrows={false}
+        renderButtonGroupOutside={true}
         responsive={responsive}
         infinite={true}
         transitionDuration={500}
