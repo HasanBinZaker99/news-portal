@@ -1,6 +1,7 @@
 import HeadLines from "@/components/HeadLines";
 import SimpleNewsCard from "@/components/news/items/SimpleNewsCard";
 import LatestNews from "@/components/news/LatestNews";
+import PopularNews from "@/components/news/PopularNews";
 import Title from "@/components/Title";
 import Image from "next/image";
 
@@ -27,6 +28,8 @@ export default function Home() {
               </div>
             </div>
           </div>
+
+          <PopularNews type="Popular News" />
         </div>
       </div>
     </main>
