@@ -20,7 +20,7 @@ const RecentNewsFooter = () => {
                   <div className="w-[80px] h-[65px] block group-hover:scale-[1.1] transition-all duration-[1s]">
                     <Image
                       className=""
-                      layout="fill"
+                      fill
                       src={
                         "https://res.cloudinary.com/dbxtifnah/image/upload/v1727025332/news_images/oxpv0zjlkcqsvnd6v94e.png"
                       }

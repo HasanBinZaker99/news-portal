@@ -24,7 +24,7 @@ const Footer = () => {
                 alt="logo"
               />
               <h2 className="text-slate-300 text-justify">
-                Easynews24.com is one of the popular Indian news portal. It has
+                Canada News24 is one of the popular Canadian news portal. It has
                 begun with commitment of fearless, investigative, informative
                 and independent journalism. This online portal has started to
                 provide real time news updates with maximum use of modern
@@ -45,9 +45,9 @@ const Footer = () => {
 
       <div className="bg-[#262323]">
         <div className="px-4 md:px-8 py-5 flex flex-col md:flex-row gap-3 justify-between items-center">
-          <div className="flex gap-y-2 text-gray-300 justify-start items-center">
-            <span>Copyright @ 2024</span>
-            <Link href={"#"}>Learn with Easylearingbd</Link>
+          <div className="flex gap-x-2 text-gray-300 justify-start items-center">
+            <span>Copyright @ 2026 </span>
+            <Link href="/"> Learn with Hasan</Link>
           </div>
 
           <div className="flex gap-x-[4px]">
