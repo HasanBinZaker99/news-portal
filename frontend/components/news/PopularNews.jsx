@@ -1,6 +1,6 @@
 import React from "react";
 import Title from "../Title";
-import SimpleDetailsNewCard from "./items/SimpleDetailsNewCard";
+import SimpleDetailsNewCard from "./item/SimpleDetailsNewCard";
 
 const PopularNews = ({ type }) => {
   return (

@@ -1,7 +1,7 @@
 import React from "react";
 import Title from "../Title";
-import SimpleDetailsNewCard from "./items/SimpleDetailsNewCard";
-import NewsCard from "./items/NewsCard";
+import SimpleDetailsNewCard from "./item/SimpleDetailsNewCard";
+import NewsCard from "./item/NewsCard";
 
 const DetailsNewsRow = ({ category, type }) => {
   return (

@@ -1,10 +1,12 @@
 import HeadLines from "@/components/HeadLines";
-import SimpleNewsCard from "@/components/news/items/SimpleNewsCard";
+import SimpleNewsCard from "@/components/news/item/SimpleNewsCard";
 import LatestNews from "@/components/news/LatestNews";
 import PopularNews from "@/components/news/PopularNews";
 import DetailsNewsRow from "@/components/news/DetailsNewsRow";
 import Title from "@/components/Title";
 import Image from "next/image";
+import DetailsNews from "@/components/news/DetailsNews";
+import DetailsNewsCol from "@/components/news/DetailsNewsCol";
 
 export default function Home() {
   return (
@@ -36,9 +38,12 @@ export default function Home() {
             <div className="flex flex-wrap">
               <div className="w-full lg:w-8/12">
                 <DetailsNewsRow category="Sports" type="details_news" />
+                <DetailsNews category="Health" />
               </div>
 
-              <div className="w-full lg:w-4/12"></div>
+              <div className="w-full lg:w-4/12">
+                <DetailsNewsCol category="Education" />
+              </div>
             </div>
           </div>
         </div>
