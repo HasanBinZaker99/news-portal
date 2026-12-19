@@ -3,7 +3,8 @@ import SimpleDetailsNewCard from "@/components/news/item/SimpleDetailsNewCard";
 import RecentNews from "@/components/news/RecentNews";
 import Search from "@/components/news/Search";
 import React from "react";
-
+import Category from "@/components/Category";
+import PopularNews from "@/components/news/PopularNews";
 const page = () => {
   return (
     <div>
@@ -34,9 +35,15 @@ const page = () => {
                 <div className="flex flex-col gap-y-8">
                   <Search />
                   <RecentNews />
+                  <div className="p-4 bg-white">
+                    <Category titleStyle={"text-gray-700 font-bold"} />
+                  </div>
                 </div>
               </div>
             </div>
+          </div>
+          <div className="pt-8">
+            <PopularNews />
           </div>
         </div>
       </div>
