@@ -10,7 +10,7 @@ import News from "./dashboard/pages/News";
 import AddWriter from "./dashboard/pages/AddWriter";
 import Writers from "./dashboard/pages/Writers";
 import CreateNews from "./dashboard/pages/CreateNews";
-import WriterIndex from "./dashboard/pages/writerIndex";
+import WriterIndex from "./dashboard/pages/WriterIndex";
 import { useContext } from "react";
 import StoreContext from "./context/storeContext";
 import EditWriter from "./dashboard/pages/EditWriter";
