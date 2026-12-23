@@ -4,7 +4,6 @@ import LatestNews from "@/components/news/LatestNews";
 import PopularNews from "@/components/news/PopularNews";
 import DetailsNewsRow from "@/components/news/DetailsNewsRow";
 import Title from "@/components/Title";
-import Image from "next/image";
 import DetailsNews from "@/components/news/DetailsNews";
 import DetailsNewsCol from "@/components/news/DetailsNewsCol";
 import NewsCard from "@/components/news/item/NewsCard";
