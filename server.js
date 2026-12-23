@@ -8,7 +8,7 @@ const db_connect = require("./utils/db");
 dotenv.config();
 app.use(body_parser.json());
 
-if (process.env.mode === "production") {
+if (process.env.NODE_ENV === "production") {
   /* CORS(cross origin resource sharing) allows your backend to tell the browser which frontend addresses can read its API responses.
   My frontend and backend run on different ports.
   Application	Address
@@ -25,10 +25,12 @@ if (process.env.mode === "production") {
   );
 }
 
-const port = process.env.port;
+const port = process.env.PORT || process.env.port || 5001;
 app.use("/", require("./routes/authRoutes"));
 app.use("/", require("./routes/newsRoutes"));
 app.get("/", (req, res) => res.send("Hello Hasan"));
 
 db_connect();
-app.listen(port, () => console.log(`Server is running on port ${port}`));
+app.listen(port, "0.0.0.0", () =>
+  console.log(`Server is running on port ${port}`),
+);
