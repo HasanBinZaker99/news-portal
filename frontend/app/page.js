@@ -8,8 +8,11 @@ import Image from "next/image";
 import DetailsNews from "@/components/news/DetailsNews";
 import DetailsNewsCol from "@/components/news/DetailsNewsCol";
 import NewsCard from "@/components/news/item/NewsCard";
+import { base_api_url } from "@/config/config";
 
-export default function Home() {
+const Home = async () => {
+  const news_data = await fetch(`${base_api_url}/api/all/news`);
+
   return (
     <div>
       <main className="">
@@ -91,4 +94,6 @@ export default function Home() {
       </main>
     </div>
   );
-}
+};
+
+export default Home;
