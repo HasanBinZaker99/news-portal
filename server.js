@@ -9,6 +9,13 @@ dotenv.config();
 app.use(body_parser.json());
 
 if (process.env.mode === "production") {
+  /* CORS(cross origin resource sharing) allows your backend to tell the browser which frontend addresses can read its API responses.
+  My frontend and backend run on different ports.
+  Application	Address
+  React frontend admin dashboard	http://localhost:5173 
+  Next.js frontend public news website http://localhost:3000
+  Express backend(api responses)	http://localhost:5001
+*/
   app.use(cors());
 } else {
   app.use(

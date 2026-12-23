@@ -319,6 +319,59 @@ class newsControllers {
       return res.status(401).json({ message: "You cannot access this api" });
     }
   };
+  // see topic1 from newsControllers.md for more details
+  get_all_news = async (req, res) => {
+    try {
+      const category_news = await newsModel.aggregate([
+        {
+          $sort: { createdAt: -1 },
+        },
+        {
+          $match: {
+            status: "active",
+          },
+        },
+        {
+          $group: {
+            _id: "$category",
+            news: {
+              $push: {
+                _id: "$_id",
+                title: "$title",
+                slug: "$slug",
+                writerName: "$writerName",
+                image: "$image",
+                description: "$description",
+                date: "$dat",
+                category: "$category",
+              },
+            },
+          },
+        },
+        {
+          $project: {
+            _id: 0,
+            category: "$_id",
+            news: {
+              $slice: ["$news", 5],
+            },
+          },
+        },
+      ]);
+      // console.log(category_news)
+      //console.log(category_news[0].news[0]);
+
+      // Creating an empty JavaScript object to store news according to category. {} -> creates an object. [] -> creates an array
+      const news = {};
+      for (let i = 0; i < category_news.length; i++) {
+        news[category_news[i].category] = category_news[i].news;
+      }
+      return res.status(200).json({ news });
+      //console.log(news);
+    } catch (erroor) {
+      return res.status(500).json({ message: "Internal server error" });
+    }
+  };
 }
 
 module.exports = new newsControllers();

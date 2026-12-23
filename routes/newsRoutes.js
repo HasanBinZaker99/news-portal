@@ -28,4 +28,8 @@ router.put(
   middleware.auth,
   newsControllers.update_news_status,
 );
+
+// Frontend Api All
+router.get("/api/all/news", newsControllers.get_all_news);
+
 module.exports = router;
