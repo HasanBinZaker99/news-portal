@@ -17,7 +17,7 @@ const moment = require("moment");
 class newsControllers {
   add_news = async (req, res) => {
     const form = formidable({});
-
+    //console.log(req);
     cloudinary.config({
       cloud_name: process.env.cloud_name,
       api_key: process.env.api_key,
@@ -56,7 +56,7 @@ class newsControllers {
       });
       return res.status(201).json({ message: "News added successfully", news });
     } catch (error) {
-      //console.log(error);
+      console.log(error);
       return res.status(500).json({ message: "Internal server error" });
     }
   };
