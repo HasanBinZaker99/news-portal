@@ -49,12 +49,19 @@ const Home = async () => {
             <div className="w-full">
               <div className="flex flex-wrap">
                 <div className="w-full lg:w-8/12">
-                  <DetailsNewsRow category="Sports" type="details_news" />
-                  <DetailsNews category="Health" />
+                  <DetailsNewsRow
+                    category="Sports"
+                    news={news["Sports"]}
+                    type="details_news"
+                  />
+                  <DetailsNews news={news["Health"]} category="Health" />
                 </div>
 
                 <div className="w-full lg:w-4/12">
-                  <DetailsNewsCol category="Education" />
+                  <DetailsNewsCol
+                    news={news["Education"]}
+                    category="Education"
+                  />
                 </div>
               </div>
             </div>
@@ -70,7 +77,11 @@ const Home = async () => {
 
                 <div className="w-full lg:w-8/12">
                   <div className="pl-3">
-                    <DetailsNewsRow category="Travel" type="details_news" />
+                    <DetailsNewsRow
+                      news={news["Travel"]}
+                      category="Travel"
+                      type="details_news"
+                    />
                     <DetailsNews category="International" />
                   </div>
                 </div>
@@ -81,7 +92,11 @@ const Home = async () => {
             <div className="w-full">
               <div className="flex flex-wrap">
                 <div className="w-full lg:w-8/12">
-                  <DetailsNewsRow category="Technology" type="details_news" />
+                  <DetailsNewsRow
+                    news={news["Technology"]}
+                    category="Technology"
+                    type="details_news"
+                  />
                 </div>
 
                 <div className="w-full lg:w-4/12">

@@ -10,7 +10,7 @@ const NewsCard = ({ item }) => {
           <Image
             layout="fill"
             className="object-cover rounded-md"
-            src="https://res.cloudinary.com/dbxtifnah/image/upload/v1726960712/news_images/m3xqhhcapfjaudcdlkfl.png"
+            src={item?.image}
             alt="Image"
           />
 
@@ -20,10 +20,10 @@ const NewsCard = ({ item }) => {
 
       <div className="flex flex-col justify-between pl-4 w-full">
         <Link
-          href={`/`}
+          href={`/news/category/${item?.category}`}
           className="text-xs font-semibold text-blue-600 hover:underline"
         >
-          Category Name
+          {item?.category}
         </Link>
 
         <Link

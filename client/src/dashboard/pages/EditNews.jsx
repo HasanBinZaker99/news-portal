@@ -1,11 +1,10 @@
 import React, { useContext, useRef, useState, useEffect } from "react";
 import axios from "axios";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import { FaRegImages } from "react-icons/fa6";
 import { FaImage, FaImages } from "react-icons/fa";
 import JoditEditor from "jodit-react";
 import Gallery from "../components/Gallery";
-
 import { base_url } from "../../config/config";
 import toast from "react-hot-toast";
 import StoreContext from "../../context/storeContext";
@@ -13,6 +12,7 @@ import StoreContext from "../../context/storeContext";
 const EditNews = () => {
   const { store } = useContext(StoreContext);
   const { news_id } = useParams();
+  const navigate = useNavigate();
   const [loader, setLoader] = useState(false);
   const [show, setShow] = useState(false);
 
@@ -36,7 +36,9 @@ const EditNews = () => {
     const formData = new FormData();
     formData.append("title", title);
     formData.append("description", description);
-    formData.append("new_image", image);
+    if (image) {
+      formData.append("new_image", image);
+    }
     formData.append("old_image", old_image);
 
     try {
@@ -52,6 +54,7 @@ const EditNews = () => {
       );
       setLoader(false);
       toast.success(data.message);
+      navigate("/dashboard/news");
     } catch (error) {
       setLoader(false);
       toast.error(error.response.data.message);
@@ -173,7 +176,6 @@ const EditNews = () => {
             type="file"
             className="hidden"
             id="img"
-            required
           />
         </div>
         <div>
