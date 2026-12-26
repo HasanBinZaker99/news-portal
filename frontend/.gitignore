@@ -10,6 +10,8 @@
 !.yarn/releases
 !.yarn/versions
 
+# Documentation
+/README.md
 # testing
 /coverage
 
