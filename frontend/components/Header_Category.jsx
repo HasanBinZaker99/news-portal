@@ -14,7 +14,7 @@ const Header_Category = () => {
       const res = await fetch(`${base_api_url}/api/category/all`);
       const data = await res.json();
       set_categories(data.categories);
-      console.log(data);
+      //console.log(data);
     } catch (error) {
       console.log(error);
     }
@@ -51,16 +51,16 @@ const Header_Category = () => {
             >
               Home
             </Link>
-
-            {data.map((c, i) => (
-              <Link
-                key={i}
-                className={`px-6 font-medium py-[13px] ${path === c.name ? "bg-[#00000026]" : ""}`}
-                href={"/"}
-              >
-                {c.name}
-              </Link>
-            ))}
+            {categories.length > 0 &&
+              categories.map((c, i) => (
+                <Link
+                  key={i}
+                  className={`px-6 font-medium py-[13px] ${path === c.category ? "bg-[#00000026]" : ""}`}
+                  href={`/news/category/${c.category}`}
+                >
+                  {c.category}
+                </Link>
+              ))}
           </div>
           <div className="h-full w-[50px]">
             <div
@@ -100,15 +100,16 @@ const Header_Category = () => {
             Home
           </Link>
 
-          {data.map((c, i) => (
-            <Link
-              key={i}
-              className={`px-4 font-medium py-[5px] ${path === c.name ? "bg-[#00000026]" : ""}`}
-              href={"/"}
-            >
-              {c.name}
-            </Link>
-          ))}
+          {categories.length > 0 &&
+            categories.map((c, i) => (
+              <Link
+                key={i}
+                className={`px-4 font-medium py-[5px] ${path === c.category ? "bg-[#00000026]" : ""}`}
+                href={`/news/category/${c.category}`}
+              >
+                {c.category}
+              </Link>
+            ))}
         </div>
       )}
     </div>
