@@ -16,7 +16,7 @@ const DetailsNewsCol = ({ news, category }) => {
       </div>
       <div className="grid grid-cols-1 gap-y-[8px]">
         {news.map((item, i) => {
-          if (item < 4) {
+          if (i > 0 && i < 4) {
             return <NewsCard item={item} key={i} />;
           }
         })}

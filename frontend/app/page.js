@@ -26,7 +26,11 @@ const Home = async () => {
           <div className="px-4 md:px-8 py-8">
             <div className="flex flex-wrap">
               <div className="w-full lg:w-6/12">
-                <LatestNews />
+                <LatestNews
+                  type="details_news"
+                  category="International"
+                  news={news["International"]}
+                />
               </div>
               <div className="w-full lg:w-6/12 mt-5 lg:mt-5">
                 <div className="flex w-full flex-col gap-y-[14px] pl-0 lg:pl-2">
@@ -71,7 +75,10 @@ const Home = async () => {
               <div className="flex flex-wrap">
                 <div className="w-full lg:w-4/12">
                   <div className="pl-3">
-                    <DetailsNewsCol category="Politics" />
+                    <DetailsNewsCol
+                      category="Business"
+                      news={news["Business"]}
+                    />
                   </div>
                 </div>
 
@@ -82,7 +89,10 @@ const Home = async () => {
                       category="Travel"
                       type="details_news"
                     />
-                    <DetailsNews category="International" />
+                    <DetailsNews
+                      category="International"
+                      news={news["International"]}
+                    />
                   </div>
                 </div>
               </div>
@@ -103,7 +113,7 @@ const Home = async () => {
                   <div className="pl-3">
                     <Title title="Recent News" />
                     <div className="grid grid-cols-1 gap-y-[8px] mt-2">
-                      {[1, 2, 3, 4].map((item, i) => (
+                      {(news?.["Travel"] || []).map((item, i) => (
                         <NewsCard item={item} key={i} />
                       ))}
                     </div>
