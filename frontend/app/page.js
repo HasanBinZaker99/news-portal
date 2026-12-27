@@ -28,8 +28,8 @@ const Home = async () => {
               <div className="w-full lg:w-6/12">
                 <LatestNews
                   type="details_news"
-                  category="International"
-                  news={news["International"]}
+                  category="Travel"
+                  news={news["Travel"]}
                 />
               </div>
               <div className="w-full lg:w-6/12 mt-5 lg:mt-5">

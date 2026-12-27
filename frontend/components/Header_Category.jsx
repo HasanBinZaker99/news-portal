@@ -1,12 +1,27 @@
 "use client";
 import { usePathname } from "next/navigation";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { IoMdList } from "react-icons/io";
 import Link from "next/link";
 import { IoIosCloseCircle } from "react-icons/io";
 import { FaSearch } from "react-icons/fa";
+import { base_api_url } from "@/config/config";
 
 const Header_Category = () => {
+  const [categories, set_categories] = useState([]);
+  const get_categories = async () => {
+    try {
+      const res = await fetch(`${base_api_url}/api/category/all`);
+      const data = await res.json();
+      set_categories(data.categories);
+      console.log(data);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  useEffect(() => {
+    get_categories();
+  }, []);
   const path = usePathname();
   const data = [
     { id: 1, name: "Sports" },

@@ -27,14 +27,14 @@ const NewsCard = ({ item }) => {
         </Link>
 
         <Link
-          href={`/`}
+          href={`/news/category/${item?.slug}`}
           className="text-base font-semibold text-gray-800 hover:text-blue-600 transition-colors duration-300"
         >
-          What puzzles reveal about the depths of our own
+          {item?.title}
         </Link>
         <div className="flex gap-x-3 text-xs text-gray-500">
-          <span className="font-semibold">02-09-2024</span>
-          <span className="font-semibold">By Hasan</span>
+          <span className="font-semibold">{item?.date}</span>
+          <span className="font-semibold">{item?.writerName}</span>
         </div>
       </div>
     </div>
