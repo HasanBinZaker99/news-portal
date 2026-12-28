@@ -396,6 +396,11 @@ class newsControllers {
       return res.status(500).json({ message: "internal server error" });
     }
   };
+  // End Method
+  get_details_news = async (req, res) => {
+    const { slug } = req.params;
+    console.log(slug);
+  };
 }
 
 module.exports = new newsControllers();

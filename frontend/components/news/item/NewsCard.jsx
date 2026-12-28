@@ -7,12 +7,14 @@ const NewsCard = ({ item }) => {
     <div className="bg-[#e5effe] shadow-md rounded-md flex p-4 hover:shadow-md transition-shadow duration-300">
       <div className="relative flex-shrink-0 overflow-hidden rounded-md group">
         <div className="group-hover:scale-110 transform transition-transform duration-700 w-[100px] md:w-[160px] h-[93px] lg:w-[100px] relative">
-          <Image
-            layout="fill"
-            className="object-cover rounded-md"
-            src={item?.image}
-            alt="Image"
-          />
+          {item?.image && (
+            <Image
+              layout="fill"
+              className="object-cover rounded-md"
+              src={item?.image}
+              alt="Image"
+            />
+          )}
 
           <div className="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-md"></div>
         </div>
